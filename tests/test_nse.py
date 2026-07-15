@@ -42,6 +42,7 @@ def test_build_nmap_command_tcp():
         scan_protocol="tcp",
     )
     assert "-sU" not in cmd
+    assert "-Pn" in cmd
     assert "-sV" in cmd
     assert "-O" in cmd
     assert cmd[cmd.index("--max-rate") + 1] == "500"
