@@ -44,6 +44,7 @@ batching:
 
 discovery:
   source: naabu
+  profile: custom
   skip_discovery: false
   skip_known_alive: true
   disjoint_batches: true

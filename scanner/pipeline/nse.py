@@ -59,7 +59,9 @@ def _build_nmap_command(
     per_process_rate: int,
     scan_protocol: ScanProtocol,
 ) -> list[str]:
-    command = ["nmap", "-n", f"-{nmap_timing}"]
+    # -Pn: hosts are already selected as alive by discovery; ICMP/ACK ping
+    # often fails on firewalled VPN/enterprise ranges and would drop them all.
+    command = ["nmap", "-n", "-Pn", f"-{nmap_timing}"]
     if scan_protocol == "udp":
         command.append("-sU")
     if version_detection:
