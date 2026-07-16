@@ -1,0 +1,58 @@
+{
+  "description": "Octo-man GHA synthetic load-test baselines (onixus/Octo-man)",
+  "updated": "2026-07-16",
+  "entries": [
+    {
+      "id": "light-16",
+      "label": "Light 16 hosts (CI, no resume)",
+      "source_run": "29430964040",
+      "source_repo": "onixus/Octo-man",
+      "host_count": 16,
+      "resume_test": false,
+      "duration_sec": 41.0,
+      "target_count": 16,
+      "alive_hosts": 16,
+      "open_port_matches": 16,
+      "passed": true
+    },
+    {
+      "id": "heavy-32-no-resume",
+      "label": "Heavy 32 hosts (scheduled, no resume)",
+      "source_run": "29182018095",
+      "source_repo": "onixus/Octo-man",
+      "host_count": 32,
+      "resume_test": false,
+      "duration_sec": 46.0,
+      "target_count": 32,
+      "alive_hosts": 32,
+      "open_port_matches": 32,
+      "passed": true
+    },
+    {
+      "id": "heavy-32-resume",
+      "label": "Heavy 32 hosts (manual, resume test)",
+      "source_run": "28504225608",
+      "source_repo": "onixus/Octo-man",
+      "host_count": 32,
+      "resume_test": true,
+      "duration_sec": 54.0,
+      "target_count": 32,
+      "alive_hosts": 32,
+      "open_port_matches": 32,
+      "passed": true
+    },
+    {
+      "id": "heavy-8-resume",
+      "label": "Heavy 8 hosts (manual, resume test)",
+      "source_run": "28249487446",
+      "source_repo": "onixus/Octo-man",
+      "host_count": 8,
+      "resume_test": true,
+      "duration_sec": 27.0,
+      "target_count": 8,
+      "alive_hosts": 8,
+      "open_port_matches": 8,
+      "passed": true
+    }
+  ]
+}
