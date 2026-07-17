@@ -57,10 +57,32 @@ jobs:
             args+=(--resume-test)
           fi
           bash tests/load/run.sh "${args[@]}"
+      - name: Compare metrics with Octo-man baselines
+        if: always()
+        run: |
+          set -euo pipefail
+          metrics="load-metrics-${{ github.run_id }}.json"
+          if [[ ! -f "${metrics}" ]]; then
+            echo "[compare] metrics file missing, skipping"
+            exit 0
+          fi
+          python3 tests/load/compare_metrics.py "${metrics}" \
+            --markdown "load-comparison-${{ github.run_id }}.md" \
+            --output "load-comparison-${{ github.run_id }}.json" \
+            --fail-on-regression
       - name: Upload load-test metrics
         if: always()
         uses: actions/upload-artifact@v7.0.1
         with:
           name: load-test-metrics-${{ github.run_id }}
           path: load-metrics-${{ github.run_id }}.json
+          if-no-files-found: ignore
+      - name: Upload load comparison report
+        if: always()
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: load-test-comparison-${{ github.run_id }}
+          path: |
+            load-comparison-${{ github.run_id }}.json
+            load-comparison-${{ github.run_id }}.md
           if-no-files-found: ignore
